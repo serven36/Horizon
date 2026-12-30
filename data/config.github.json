@@ -1,5 +1,5 @@
 {
-  "ai": {"provider": "openai", "model": "nvidia/nemotron-3-ultra-550b-a55b", "base_url": "https://integrate.api.nvidia.com/v1", "api_key_env": "NVIDIA_API_KEY", "temperature": 0.3, "max_tokens": 8192, "throttle_sec": 0.5, "languages": ["en"], "analysis_concurrency": 3, "enrichment_concurrency": 3},
+  "ai": {"provider": "openai", "model": "nvidia/nemotron-3.5-lightning-30b-a3b", "base_url": "https://integrate.api.nvidia.com/v1", "api_key_env": "NVIDIA_API_KEY", "temperature": 0.3, "max_tokens": 8192, "throttle_sec": 2, "languages": ["en"], "analysis_concurrency": 2, "enrichment_concurrency": 2},
   "processing": {"profiles_dir": "profiles", "default_profile": "tech-news", "profile_settings": {"tech-news": {"threshold": 8.0, "topic_dedup": true}, "tech-blog": {"threshold": 4.0, "topic_dedup": false}, "finance-news": {"threshold": 3.0, "topic_dedup": true}}},
   "sources": {
     "github": [
