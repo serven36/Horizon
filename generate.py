@@ -1,18 +1,25 @@
 import urllib.request, xml.etree.ElementTree as ET, html, datetime
 FEEDS={
-"AI":[("BBC Technology","https://feeds.bbci.co.uk/news/technology/rss.xml"),("AI news","https://news.google.com/rss/search?q=artificial+intelligence+AI+news+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en")],
-"Finance":[("BBC Business","https://feeds.bbci.co.uk/news/business/rss.xml"),("Sky Business","https://feeds.skynews.com/feeds/rss/business.xml")],
-"Markets":[("FTSE","https://news.google.com/rss/search?q=FTSE+100+UK+markets+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en"),("S&P 500","https://news.google.com/rss/search?q=S%26P+500+stock+market+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en"),("Crypto","https://news.google.com/rss/search?q=Bitcoin+crypto+market+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en")],
+"AI":[("Hacker News","https://hnrss.org/frontpage"),("BBC Technology","https://feeds.bbci.co.uk/news/technology/rss.xml"),("AI news","https://news.google.com/rss/search?q=artificial+intelligence+AI+news+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en")],
+"Finance":[("Bank of England","https://www.bankofengland.co.uk/rss/news"),("BBC Business","https://feeds.bbci.co.uk/news/business/rss.xml"),("Sky Business","https://feeds.skynews.com/feeds/rss/business.xml")],
+"Markets":[("WSJ Markets","https://feeds.a.dj.com/rss/RSSMarketsMain.xml"),("FTSE","https://news.google.com/rss/search?q=FTSE+100+UK+markets+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en"),("S&P 500","https://news.google.com/rss/search?q=S%26P+500+stock+market+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en"),("Crypto","https://news.google.com/rss/search?q=Bitcoin+crypto+market+when%3A12h&hl=en-GB&gl=GB&ceid=GB:en")],
 "Politics":[("BBC Politics","https://feeds.bbci.co.uk/news/politics/rss.xml"),("Sky Politics","https://feeds.skynews.com/feeds/rss/politics.xml")],
-"UK Laws":[("New UK laws","https://news.google.com/rss/search?q=new+UK+law+comes+into+force+when%3A7d&hl=en-GB&gl=GB&ceid=GB:en"),("Law changes","https://news.google.com/rss/search?q=UK+law+change+households+workers+renters+when%3A7d&hl=en-GB&gl=GB&ceid=GB:en")],
+"UK Laws":[("GOV.UK","https://www.gov.uk/search/news-and-communications.atom"),("New UK laws","https://news.google.com/rss/search?q=new+UK+law+comes+into+force+when%3A7d&hl=en-GB&gl=GB&ceid=GB:en"),("Law changes","https://news.google.com/rss/search?q=UK+law+change+households+workers+renters+when%3A7d&hl=en-GB&gl=GB&ceid=GB:en")],
 }
 def items(url,n=5):
     try:
         data=urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=15).read()
         root=ET.fromstring(data); out=[]
-        for it in root.findall(".//item")[:n]:
-            t=it.findtext("title","").strip(); l=it.findtext("link","").strip()
-            if t and l: out.append((t,l))
+        nodes=root.findall(".//item")
+        if nodes:
+            for it in nodes[:n]:
+                t=it.findtext("title","").strip(); l=it.findtext("link","").strip()
+                if t and l: out.append((t,l))
+        else:
+            ns={"a":"http://www.w3.org/2005/Atom"}
+            for it in root.findall(".//a:entry",ns)[:n]:
+                t=it.findtext("a:title","",ns).strip(); link=it.find("a:link",ns); l=link.get("href","") if link is not None else ""
+                if t and l: out.append((t,l))
         return out
     except Exception as e:
         return [(f"Feed unavailable: {e}","#")]
