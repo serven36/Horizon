@@ -7,9 +7,7 @@
     "temperature": 0.3,
     "max_tokens": 8192,
     "throttle_sec": 2,
-    "languages": [
-      "en"
-    ],
+    "languages": ["en"],
     "analysis_concurrency": 1,
     "enrichment_concurrency": 1
   },
@@ -17,195 +15,63 @@
     "profiles_dir": "profiles",
     "default_profile": "tech-news",
     "profile_settings": {
-      "tech-news": {
-        "threshold": 7.0,
-        "topic_dedup": true
-      },
-      "tech-blog": {
-        "threshold": 4.0,
-        "topic_dedup": false
-      },
-      "finance-news": {
-        "threshold": 7.0,
-        "topic_dedup": true
-      }
+      "tech-news": {"threshold": 7.0, "topic_dedup": true},
+      "tech-blog": {"threshold": 4.0, "topic_dedup": false},
+      "finance-news": {"threshold": 7.0, "topic_dedup": true}
     }
   },
   "sources": {
     "github": [
-      {
-        "type": "user_events",
-        "username": "karpathy",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "vllm-project",
-        "repo": "vllm",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "sgl-project",
-        "repo": "sglang",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "repo_releases",
-        "owner": "triton-lang",
-        "repo": "triton",
-        "enabled": true,
-        "profile": "tech-news"
-      },
-      {
-        "type": "trending",
-        "enabled": true,
-        "category": "github-trending",
-        "profile": "tech-news"
-      }
+      {"type": "user_events", "username": "karpathy", "enabled": true, "profile": "tech-news"},
+      {"type": "repo_releases", "owner": "vllm-project", "repo": "vllm", "enabled": true, "profile": "tech-news"},
+      {"type": "repo_releases", "owner": "sgl-project", "repo": "sglang", "enabled": true, "profile": "tech-news"},
+      {"type": "repo_releases", "owner": "triton-lang", "repo": "triton", "enabled": true, "profile": "tech-news"},
+      {"type": "trending", "enabled": true, "category": "github-trending", "profile": "tech-news"}
     ],
-    "hackernews": {
-      "enabled": true,
-      "fetch_top_stories": 30,
-      "min_score": 150,
-      "profile": "tech-news"
-    },
+    "hackernews": {"enabled": true, "fetch_top_stories": 30, "min_score": 100, "profile": "tech-news"},
     "rss": [
-      {
-        "name": "Simon Willison",
-        "url": "https://simonwillison.net/atom/everything/",
-        "enabled": true,
-        "category": "ai-tools",
-        "profile": "tech-news"
-      },
-      {
-        "name": "vLLM Blog",
-        "url": "https://vllm.ai/blog/rss.xml",
-        "enabled": true,
-        "category": "llm-inference",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "Sean Goedecke",
-        "url": "https://www.seangoedecke.com/rss.xml",
-        "enabled": true,
-        "category": "software-engineering",
-        "profile": "tech-blog",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "CNBC Finance",
-        "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
-        "enabled": true,
-        "category": "finance",
-        "profile": "finance-news",
-        "content_extractor": "trafilatura"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
-      }
+      {"name": "Simon Willison", "url": "https://simonwillison.net/atom/everything/", "enabled": true, "category": "ai-tools", "profile": "tech-news"},
+      {"name": "BBC Business", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "enabled": true, "category": "finance", "profile": "finance-news"},
+      {"name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml", "enabled": true, "category": "technology", "profile": "tech-news"},
+      {"name": "CNBC Finance", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664", "enabled": true, "category": "finance", "profile": "finance-news"},
+      {"name": "AI startups", "url": "https://news.google.com/rss/search?q=AI+startup+funding+UK&hl=en-GB&gl=GB&ceid=GB:en", "enabled": true, "category": "ai-startups", "profile": "tech-news"},
+      {"name": "FP&A finance jobs UK", "url": "https://news.google.com/rss/search?q=FP%26A+finance+business+partner+jobs+London&hl=en-GB&gl=GB&ceid=GB:en", "enabled": true, "category": "finance-jobs", "profile": "finance-news"},
+      {"name": "Path of Exile", "url": "https://news.google.com/rss/search?q=Path+of+Exile+1+league&hl=en-GB&gl=GB&ceid=GB:en", "enabled": true, "category": "gaming", "profile": "tech-news"}
     ],
     "reddit": {
-      "enabled": true,
+      "enabled": false,
       "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 60,
-          "profile": "tech-news"
-        }
-      ],
-      "users": [],
-      "fetch_comments": 10
-    },
-    "telegram": {
-      "enabled": true,
-      "channels": [
-        {
-          "channel": "zaihuapd",
-          "enabled": true,
-          "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
-        }
+        {"subreddit": "MachineLearning", "enabled": true, "sort": "hot", "time_filter": "day", "fetch_limit": 15, "min_score": 30, "profile": "tech-news"},
+        {"subreddit": "singularity", "enabled": true, "sort": "hot", "time_filter": "day", "fetch_limit": 15, "min_score": 50, "profile": "tech-news"},
+        {"subreddit": "LocalLLaMA", "enabled": true, "sort": "hot", "time_filter": "day", "fetch_limit": 15, "min_score": 30, "profile": "tech-news"}
       ]
-    }
-  },
-  "collection": {
-    "time_window_hours": 24
-  },
-  "digest": {
-    "max_items": null,
-    "profile_order": [
-      "tech-news",
-      "tech-blog",
-      "finance-news"
-    ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
+    },
+    "telegram": {"enabled": false, "channels": ["zaihuapd", "tnews365"], "fetch_limit": 20, "profile": "tech-news"}
   },
   "webhook": {
-    "enabled": true,
+    "enabled": false,
     "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
+    "delivery": "summary",
     "platform": "feishu",
     "layout": "collapsible",
     "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
+    "languages": ["zh"],
     "request_body": {
       "msg_type": "interactive",
       "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
+        "header": {"title": {"content": "Horizon Daily - {date}", "tag": "plain_text"}, "template": "blue"},
+        "elements": [{"tag": "markdown", "content": "{summary}"}]
       }
+    }
+  },
+  "digest": {
+    "max_items": 20,
+    "profile_order": ["tech-news", "finance-news"],
+    "category_groups": {
+      "tech-news": ["ai-models", "ai-tools", "programming", "security", "technology", "gaming"],
+      "finance-news": ["finance", "business"]
     },
-    "headers": ""
+    "default_group": "other",
+    "default_group_limit": 5
   }
 }
